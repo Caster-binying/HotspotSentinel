@@ -1,0 +1,215 @@
+{
+  "note": "全部为虚构演示数据，用于离线走通采集后处理、聚类、评分、去重、推送与历史归档；不代表任何真实新闻。simulated_now 为固定演示时钟，测试结果不随当前时间变化。",
+  "simulated_now": "2026-01-15T12:00:00Z",
+  "origins": {
+    "demo-o-cb": {"name": "Demo Central Bank 正式公告（虚构演示）", "grade": "S", "country": "ZZ", "language": "en", "circle": "general"},
+    "demo-o-quake": {"name": "Demo Wire Agency（虚构演示通讯社）", "grade": "A", "country": "GB", "language": "en", "circle": "general"},
+    "demo-o-bbc": {"name": "BBC News（虚构演示）", "grade": "A", "country": "GB", "language": "en", "circle": "general"},
+    "demo-o-bloomberg": {"name": "Bloomberg（虚构演示）", "grade": "A", "country": "US", "language": "en", "circle": "finance"},
+    "demo-o-guardian": {"name": "The Guardian（虚构演示）", "grade": "A", "country": "GB", "language": "en", "circle": "general"},
+    "demo-o-wire": {"name": "Demo Wire Agency（虚构演示通讯社）", "grade": "A", "country": "GB", "language": "en", "circle": "general"},
+    "demo-o-ai": {"name": "DemoFrontier Lab 正式公告（虚构演示）", "grade": "S", "country": "ZZ", "language": "en", "circle": "tech"},
+    "demo-o-flood-rtr": {"name": "Reuters（虚构演示）", "grade": "A", "country": "GB", "language": "en", "circle": "general"},
+    "demo-o-flood-gua": {"name": "The Guardian（虚构演示）", "grade": "A", "country": "GB", "language": "en", "circle": "general"},
+    "demo-o-flood-ap": {"name": "Associated Press（虚构演示）", "grade": "A", "country": "US", "language": "en", "circle": "general"},
+    "demo-o-flood-bbg": {"name": "Bloomberg（虚构演示）", "grade": "A", "country": "US", "language": "en", "circle": "finance"}
+  },
+  "batches": [
+    {
+      "label": "批次1｜S 级官方单源重大政策（仅 I>=80、R 不足：联合判决不推送，仅入库待核验）",
+      "articles": [
+        {
+          "source_id": "demo_cb",
+          "url": "https://demo.example/cb/rate-cut-001",
+          "title": "Demo central bank announces emergency 50 basis point rate cut, suspends trading",
+          "summary": "The Demo central bank on Thursday announced an emergency half-point rate cut, citing a global credit crunch, and suspended trading in stock markets for the rest of the day.",
+          "published_at": "2026-01-15T08:00:00Z",
+          "origin_id": "demo-o-cb"
+        }
+      ]
+    },
+    {
+      "label": "批次2｜地震事件首篇（单 A 级来源，I 不足 80，暂不提醒）",
+      "articles": [
+        {
+          "source_id": "reuters",
+          "url": "https://demo.example/quake/rtr",
+          "title": "Magnitude 7.2 earthquake struck off Demo Coast, tsunami watch issued",
+          "summary": "A magnitude 7.2 earthquake struck off Demo Coast on Thursday, the Demo geological agency said.",
+          "published_at": "2026-01-15T08:10:00Z",
+          "origin_id": "demo-o-quake"
+        }
+      ]
+    },
+    {
+      "label": "批次3｜三家高影响力媒体独立报道并跨两个圈层（达到出圈阈值后只推一次）",
+      "articles": [
+        {
+          "source_id": "bbc_news",
+          "url": "https://demo.example/quake/bbc",
+          "title": "Earthquake strikes Demo Coast, tsunami alert issued",
+          "summary": "A tsunami alert was issued for coastal areas after the earthquake off Demo Coast.",
+          "published_at": "2026-01-15T08:20:00Z",
+          "origin_id": "demo-o-bbc"
+        },
+        {
+          "source_id": "bloomberg",
+          "url": "https://demo.example/quake/bbg",
+          "title": "Earthquake strikes Demo Coast ports, insurers decline",
+          "summary": "Ports near Demo Coast paused operations and insurance stocks declined after the earthquake.",
+          "published_at": "2026-01-15T08:30:00Z",
+          "origin_id": "demo-o-bloomberg"
+        },
+        {
+          "source_id": "guardian_world",
+          "url": "https://demo.example/quake/gua",
+          "title": "Tsunami watch issued after strong earthquake near Demo Coast",
+          "summary": "A tsunami watch remained in place after the strong earthquake near Demo Coast, officials said.",
+          "published_at": "2026-01-15T08:45:00Z",
+          "origin_id": "demo-o-guardian"
+        }
+      ]
+    },
+    {
+      "label": "批次4｜五家媒体转载同一通讯社报道（一个事件、一个独立来源、不核验、不重复弹窗）",
+      "articles": [
+        {
+          "source_id": "reuters",
+          "url": "https://demo.example/port/rtr",
+          "title": "Major port expansion plan approved for Demo Bay",
+          "summary": "The Demo Bay port authority approved a plan to add two container berths, the wire reports.",
+          "published_at": "2026-01-15T09:00:00Z",
+          "origin_id": "demo-o-wire"
+        },
+        {
+          "source_id": "guardian_world",
+          "url": "https://demo.example/port/gua",
+          "title": "Demo Bay approves major port expansion plan",
+          "summary": "The Demo Bay port authority approved the expansion plan, the wire reports.",
+          "published_at": "2026-01-15T09:05:00Z",
+          "origin_id": "demo-o-wire"
+        },
+        {
+          "source_id": "aljazeera",
+          "url": "https://demo.example/port/aj",
+          "title": "Demo Bay port expansion approved",
+          "summary": "The plan to expand the Demo Bay port was approved, the wire reports.",
+          "published_at": "2026-01-15T09:10:00Z",
+          "origin_id": "demo-o-wire"
+        },
+        {
+          "source_id": "npr_news",
+          "url": "https://demo.example/port/npr",
+          "title": "Demo Bay port expansion plan gets approval",
+          "summary": "The Demo Bay port authority approved the expansion plan, the wire reports.",
+          "published_at": "2026-01-15T09:15:00Z",
+          "origin_id": "demo-o-wire"
+        },
+        {
+          "source_id": "bbc_world",
+          "url": "https://demo.example/port/bbc",
+          "title": "Behind the Demo Bay port expansion plan",
+          "summary": "What the approved Demo Bay port expansion plan changes, the wire reports.",
+          "published_at": "2026-01-15T09:20:00Z",
+          "origin_id": "demo-o-wire"
+        }
+      ]
+    },
+    {
+      "label": "批次5｜AI 联合判决事件（官方公告 + 专业媒体引用同一公告：同一 origin；I>=80 且 R>=70 同时达标，联合推送）",
+      "articles": [
+        {
+          "source_id": "demo_lab",
+          "url": "https://demo.example/ai/lab",
+          "title": "DemoFrontier Lab announces emergency global release of Aurora-1 language model, scores 89.2 on reasoning benchmark",
+          "summary": "The DemoFrontier Lab on Friday announced the emergency worldwide release of Aurora-1, a large language model for reasoning tasks, reporting 89.2 points on a public benchmark for the global AI industry and market.",
+          "published_at": "2026-01-15T09:30:00Z",
+          "origin_id": "demo-o-ai"
+        },
+        {
+          "source_id": "mit_tech_review",
+          "url": "https://demo.example/ai/mit",
+          "title": "DemoFrontier Lab claims language model breakthrough on reasoning benchmark",
+          "summary": "MIT Technology Review examined the claimed Aurora-1 result; independent verification is still pending.",
+          "published_at": "2026-01-15T09:50:00Z",
+          "origin_id": "demo-o-ai"
+        }
+      ]
+    },
+    {
+      "label": "批次6｜地方媒体单独报道（excluded_local：直接排除，不进入推送计算）",
+      "articles": [
+        {
+          "source_id": "demo_city_daily",
+          "url": "https://demo.example/local/city-001",
+          "title": "江城都市报：城东新区地块成交价创纪录",
+          "summary": "（虚构演示）地方都市报独家报道，不进入推送计算。",
+          "published_at": "2026-01-15T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "label": "批次7｜白名单媒体仅转载地方媒体报道（追溯为地方来源，不能借白名单转载完成核验）",
+      "articles": [
+        {
+          "source_id": "xinhua",
+          "url": "https://demo.example/local/xinhua-001",
+          "title": "据江城日报报道：江城临江新区科技园区二期正式扩建",
+          "summary": "据江城日报报道，江城临江新区管委会宣布园区二期工程正式扩建，新增投资约40亿元。（虚构演示：白名单媒体转载地方媒体内容，归属地方来源，不完成核验）",
+          "published_at": "2026-01-15T10:10:00Z"
+        }
+      ]
+    },
+    {
+      "label": "批次8｜洪灾事件：四家独立来源跨两个圈层（已核验 + 出圈，首次提醒）",
+      "articles": [
+        {
+          "source_id": "reuters",
+          "url": "https://demo.example/flood/rtr",
+          "title": "Severe river flood hits Jiangcheng, at least 12 killed",
+          "summary": "Severe flooding on the Jiangcheng river has killed at least 12 people, the agency reports.",
+          "published_at": "2026-01-15T10:20:00Z",
+          "origin_id": "demo-o-flood-rtr"
+        },
+        {
+          "source_id": "guardian_world",
+          "url": "https://demo.example/flood/gua",
+          "title": "Severe river flood hits Jiangcheng, thousands evacuated as emergency declared",
+          "summary": "Thousands of residents were evacuated along the Jiangcheng river as a provincial flood emergency was declared.",
+          "published_at": "2026-01-15T10:40:00Z",
+          "origin_id": "demo-o-flood-gua"
+        },
+        {
+          "source_id": "ap_news",
+          "url": "https://demo.example/flood/ap",
+          "title": "Jiangcheng river flood kills at least 12, officials say",
+          "summary": "At least 12 people were killed in the Jiangcheng river flood, officials said, with rescue operations underway.",
+          "published_at": "2026-01-15T11:00:00Z",
+          "origin_id": "demo-o-flood-ap"
+        },
+        {
+          "source_id": "bloomberg",
+          "url": "https://demo.example/flood/bbg",
+          "title": "River flood hits Jiangcheng port, insurers fall",
+          "summary": "Shipping on the Jiangcheng river was suspended and insurance stocks fell as the flood disrupted the port.",
+          "published_at": "2026-01-15T11:20:00Z",
+          "origin_id": "demo-o-flood-bbg"
+        }
+      ]
+    },
+    {
+      "label": "批次9｜可靠更正出现（更正原事件、主动提示、绕过冷却、保留时间线）",
+      "articles": [
+        {
+          "source_id": "reuters",
+          "url": "https://demo.example/flood/rtr-correction",
+          "title": "Correction: River flood hits Jiangcheng, toll revised from 12 to 15",
+          "summary": "The earlier toll of 12 was revised to 15; the original report has been corrected.",
+          "published_at": "2026-01-15T11:50:00Z",
+          "origin_id": "demo-o-flood-rtr",
+          "is_correction": true
+        }
+      ]
+    }
+  ]
+}
